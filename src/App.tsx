@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { RedBlackTree, RBNode } from './rb-tree';
 import type { TreeFrame, Annotation } from './rb-tree';
-import { Play, Pause, SkipForward, SkipBack, PaintBucket, AlertTriangle, CheckCircle, RotateCcw, RotateCw } from 'lucide-react';
+import { Play, Pause, SkipForward, SkipBack, PaintBucket } from 'lucide-react';
 
 const CANVAS_WIDTH = 800;
 const CANVAS_HEIGHT = 500;
