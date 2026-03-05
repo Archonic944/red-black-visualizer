@@ -27,6 +27,7 @@ export interface TreeFrame {
   root: RBNode | null;
   message: string;
   annotations: Annotation[];
+  durationMultiplier?: number;
 }
 
 export function cloneTree(node: RBNode | null, parent: RBNode | null = null): RBNode | null {
@@ -44,11 +45,12 @@ export class RedBlackTree {
 
   constructor() {}
 
-  private addFrame(message: string, annotations: Annotation[] = []) {
+  private addFrame(message: string, annotations: Annotation[] = [], durationMultiplier: number = 1) {
     this.frames.push({
       root: cloneTree(this.root),
       message,
-      annotations
+      annotations,
+      durationMultiplier
     });
   }
 
@@ -70,7 +72,7 @@ export class RedBlackTree {
 
     while (current !== null) {
       parent = current;
-      this.addFrame(`Comparing ${key} with ${current.key}.`, [{ type: 'compare', nodes: [current.key], label: key < current.key ? 'Go Left' : 'Go Right' }]);
+      this.addFrame(`Comparing ${key} with ${current.key}.`, [{ type: 'compare', nodes: [current.key], label: key < current.key ? 'Go Left' : 'Go Right' }], 0.5);
       if (key < current.key) {
         current = current.left;
       } else if (key > current.key) {
@@ -179,10 +181,13 @@ export class RedBlackTree {
   private searchNode(node: RBNode | null, key: number): RBNode | null {
     while (node !== null) {
       if (key === node.key) {
+        this.addFrame(`Found node ${key}.`, [{ type: 'compare', nodes: [node.key], label: 'Found!' }], 0.5);
         return node;
       } else if (key < node.key) {
+        this.addFrame(`Searching for ${key}: Comparing with ${node.key}.`, [{ type: 'compare', nodes: [node.key], label: 'Go Left' }], 0.5);
         node = node.left;
       } else {
+        this.addFrame(`Searching for ${key}: Comparing with ${node.key}.`, [{ type: 'compare', nodes: [node.key], label: 'Go Right' }], 0.5);
         node = node.right;
       }
     }
@@ -191,6 +196,7 @@ export class RedBlackTree {
 
   private minimum(node: RBNode): RBNode {
     while (node.left !== null) {
+      this.addFrame(`Finding minimum in right subtree: current ${node.key}.`, [{ type: 'compare', nodes: [node.key], label: 'Go Left' }], 0.5);
       node = node.left;
     }
     return node;

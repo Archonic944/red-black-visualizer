@@ -137,16 +137,17 @@ export default function App() {
 
   useEffect(() => {
     if (isPlaying) {
+      const currentDuration = speed * (currentFrame.durationMultiplier ?? 1);
       const timer = setTimeout(() => {
         if (currentFrameIdx < frames.length - 1) {
           setCurrentFrameIdx(i => i + 1);
         } else {
           setIsPlaying(false);
         }
-      }, speed);
+      }, currentDuration);
       return () => clearTimeout(timer);
     }
-  }, [isPlaying, currentFrameIdx, frames.length, speed]);
+  }, [isPlaying, currentFrameIdx, frames.length, speed, currentFrame.durationMultiplier]);
 
   const handleInsert = (e?: React.FormEvent) => {
     e?.preventDefault();
