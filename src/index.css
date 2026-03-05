@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --color-red-tree: #ef4444;
+  --color-black-tree: #1f2937;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f9fafb;
+}
